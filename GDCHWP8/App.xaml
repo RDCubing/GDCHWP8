@@ -1,0 +1,24 @@
+﻿<Application
+    x:Class="GDCHWP8.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GDCHWP8">
+    <Application.Resources>
+
+        <!-- Dark Theme -->
+        <LinearGradientBrush x:Key="DarkBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF0B0F1A" Offset="0"/>
+            <GradientStop Color="#FF121A2A" Offset="0.5"/>
+            <GradientStop Color="#FF1B3A5C" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Light Theme -->
+        <LinearGradientBrush x:Key="LightBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FFFFFFFF" Offset="0"/>
+            <GradientStop Color="#FFEAEAEA" Offset="0.5"/>
+            <GradientStop Color="#FFD6E4F0" Offset="1"/>
+        </LinearGradientBrush>
+
+    </Application.Resources>
+
+</Application>

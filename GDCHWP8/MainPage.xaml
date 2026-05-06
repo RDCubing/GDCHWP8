@@ -1,0 +1,94 @@
+﻿<Page
+    x:Class="GDCHWP8.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GDCHWP8"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    
+    
+
+    <Grid>
+        <Grid.ChildrenTransitions>
+            <TransitionCollection>
+                <EntranceThemeTransition/>
+            </TransitionCollection>
+        </Grid.ChildrenTransitions>
+        <Pivot x:Name="MainPivot" Title="GDC HIGHLIGHTS">
+
+            <PivotItem Header="highlights">
+
+                <ListView
+        ItemsSource="{Binding Highlights}"
+        IsItemClickEnabled="True"
+        ItemClick="ItemView_ItemClick">
+
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,0,0,12">
+
+                                <TextBlock Text="{Binding Title}"
+                               Style="{ThemeResource ListViewItemTextBlockStyle}"
+                               TextWrapping="Wrap"/>
+
+                                <TextBlock Text="{Binding Author}"
+                               Opacity="0.6"
+                               FontSize="12"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+
+                </ListView>
+
+            </PivotItem>
+            <PivotItem Header="feeds">
+
+                <StackPanel>
+
+                    <!-- EMPTY STATE TEXT -->
+                    <TextBlock x:Name="EmptyFeedsText"
+                   Text="It's lonely in here. How about you add your favorite feeds in Settings?"
+                   FontSize="18"
+                   Opacity="0.6"
+                   TextWrapping="Wrap"
+                   Margin="12"
+                   Visibility="Collapsed"/>
+
+                    <ListView x:Name="FeedsList"
+                  IsItemClickEnabled="True"
+                  ItemClick="FeedItem_Click">
+
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,0,0,12">
+                                    <TextBlock Text="{Binding}"
+                                   FontSize="20"
+                                   TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+
+                    </ListView>
+
+                </StackPanel>
+
+            </PivotItem>
+
+        </Pivot>
+
+    </Grid>
+    <Page.BottomAppBar>
+
+        <CommandBar>
+
+            <!-- SETTINGS BUTTON -->
+            <AppBarButton Icon="Setting"
+                      Label="settings"
+                      Click="Settings_Click"/>
+
+        </CommandBar>
+
+    </Page.BottomAppBar>
+</Page>

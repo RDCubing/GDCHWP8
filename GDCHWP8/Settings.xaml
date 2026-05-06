@@ -1,0 +1,110 @@
+﻿<Page
+    x:Class="GDCHWP8.Settings"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GDCHWP8"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+        <Grid.ChildrenTransitions>
+            <TransitionCollection>
+                <EntranceThemeTransition/>
+            </TransitionCollection>
+        </Grid.ChildrenTransitions>
+
+        <Pivot Title="GDC HIGHLIGHTS">
+
+            <!-- ================= SETTINGS ================= -->
+            <PivotItem Header="settings">
+
+                <ScrollViewer>
+
+                    <StackPanel Margin="19">
+
+                        <TextBlock Text="App Settings"
+                       FontSize="28"
+                       FontFamily="Segoe WP Light"
+                       Margin="0,0,0,20"/>
+                        <!-- ADD FEED -->
+                        <TextBlock Text="Add RSS / JSON Feed"
+                       FontSize="18"
+                       Margin="0,20,0,10"/>
+
+                        <TextBox x:Name="FeedInputBox"
+                     PlaceholderText="https://example.com/feed.json"
+                     Margin="0,0,0,10"/>
+
+                        <Button Content="Add Feed"
+                    Click="AddFeed_Click"
+                    Margin="0,0,0,20"/>
+
+                        <!-- FEED LIST -->
+                        <TextBlock Text="Saved Feeds"
+                       FontSize="18"
+                       Margin="0,10,0,10"/>
+
+                        <ListView x:Name="FeedsList"
+                      IsItemClickEnabled="True"
+                      ItemClick="FeedsList_ItemClick">
+
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,12">
+
+                                        <TextBlock Text="{Binding}"
+                                       FontSize="16"/>
+
+                                    </StackPanel>
+                                </DataTemplate>
+
+                            </ListView.ItemTemplate>
+
+                        </ListView>
+
+                        <!-- VERSION -->
+                        <TextBlock Text="Version 1.0"
+                       Opacity="0.5"
+                       Margin="0,30,0,0"/>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+
+            </PivotItem>
+
+            <!-- ================= ABOUT ================= -->
+            <PivotItem Header="about">
+
+                <ScrollViewer>
+
+                    <StackPanel Margin="19">
+
+                        <TextBlock Text="About"
+                                   FontSize="28"
+                                   FontFamily="Segoe WP Light"
+                                   Margin="0,0,0,20"/>
+
+                        <TextBlock Text="GDC Highlights is a Windows Phone 8.1 app that delivers updates, news, and community highlights from the GDC ecosystem."
+                                   TextWrapping="WrapWholeWords"
+                                   FontSize="16"
+                                   LineHeight="24"
+                                   Margin="0,0,0,15"/>
+
+                        <TextBlock Text="Built with JSON Gist backend and designed in classic Metro UI style."
+                                   TextWrapping="WrapWholeWords"
+                                   Opacity="0.7"
+                                   FontSize="14"/>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+
+            </PivotItem>
+
+        </Pivot>
+
+    </Grid>
+</Page>

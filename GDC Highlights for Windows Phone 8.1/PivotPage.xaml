@@ -1,0 +1,81 @@
+﻿<Page
+    x:Class="GDC_Highlights_for_Windows_Phone_8._1.PivotPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GDC_Highlights_for_Windows_Phone_8._1"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    x:Name="pageRoot"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+
+        <Pivot x:Name="pivot" Title="GDC HIGHLIGHTS">
+
+            <!-- ================= PIVOT 1 ================= -->
+            <PivotItem Header="highlights">
+
+                <ListView
+                ItemsSource="{Binding Highlights}"
+                IsItemClickEnabled="True"
+                ItemClick="ItemView_ItemClick">
+
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,0,0,12">
+
+                                <TextBlock Text="{Binding Title}"
+                                       Style="{ThemeResource ListViewItemTextBlockStyle}"
+                                       TextWrapping="Wrap"/>
+
+                                <TextBlock Text="{Binding Author}"
+                                       Opacity="0.6"
+                                       FontSize="12"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+
+                </ListView>
+
+            </PivotItem>
+
+            <PivotItem Header="music">
+
+                <ListView
+        ItemsSource="{Binding MusicItems}"
+        IsItemClickEnabled="True"
+        ItemClick="MusicItem_Click">
+
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,0,0,12">
+
+                                <TextBlock Text="{Binding Title}"
+                                       Style="{ThemeResource ListViewItemTextBlockStyle}"
+                                       TextWrapping="Wrap"/>
+
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+
+                </ListView>
+
+            </PivotItem>
+
+        </Pivot>
+
+    </Grid>
+    <!-- Bottom App Bar -->
+    <Page.BottomAppBar>
+        <CommandBar>
+
+            <AppBarButton
+            x:Name="FeedbackAppBarButton"
+            Icon="Comment"
+            Label="feedback"
+            Click="FeedbackAppBarButton_Click"/>
+
+        </CommandBar>
+    </Page.BottomAppBar>
+</Page>
